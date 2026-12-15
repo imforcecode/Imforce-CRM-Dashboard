@@ -8,14 +8,9 @@ import { Field } from '@/components/ui/text-field'
 import { ConfirmDeleteDialog } from '@/components/ConfirmDeleteDialog'
 import { useToast } from '@/state/toast-context'
 
-export interface Column {
-  key: string
-  label: string
-  /** Draw the value as a coloured status pill. */
-  badge?: boolean
-}
+import type { Column, Row } from '@shared/mock'
 
-export type Row = { id: string } & Record<string, string>
+export type { Column, Row }
 
 type Mode = { kind: 'view' | 'edit' | 'delete'; id: string } | { kind: 'create' } | null
 
