@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { AccessCheckDialog } from '@/components/AccessCheckDialog'
+import { useState, type ReactNode } from 'react'
 import { AskTalente } from '@/components/AskTalente'
 import { Toaster } from '@/components/Toaster'
 import { SidePanel } from '@/components/layout/SidePanel'
@@ -7,11 +6,10 @@ import { TopBar } from '@/components/layout/TopBar'
 import { LEADERBOARD, type LeaderboardEntry } from '@/data/mock'
 import {
   ACCOUNT_ID,
-  DEMO_USERS,
-  GRANT_MINUTES,
   LEADERBOARD_EDITORS,
   ROLE_ACCESS,
   getWorkspace,
+  signedInUser,
   type RoleId,
 } from '@/data/roles'
 import { AccountPage } from '@/pages/AccountPage'
@@ -43,95 +41,49 @@ function renderPage(props: PageProps, navId: string): ReactNode {
   }
 }
 
-/** Expiry time (ms) of each temporary access grant. In memory only. */
-type Grants = Partial<Record<RoleId, number>>
+// Mock signed-in user. Roles come from the backend; nothing here lets a person
+// pick or switch one.
+const user = signedInUser(import.meta.env.VITE_DEMO_ROLE)
+const allowed = ROLE_ACCESS[user.role]
 
 export default function App() {
-  const [role, setRole] = useState<RoleId>('recruitment')
-  const [workspace, setWorkspace] = useState<RoleId>('recruitment')
+  const [workspace, setWorkspace] = useState<RoleId>(user.role)
   const [navId, setNavId] = useState('home')
-  const [grants, setGrants] = useState<Grants>({})
-  const [locked, setLocked] = useState<RoleId | null>(null)
-  const [now, setNow] = useState(() => Date.now())
   const [leaders, setLeaders] = useState<LeaderboardEntry[]>(LEADERBOARD)
 
-  // Tick so grant badges count down and expired grants lock again.
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 15_000)
-    return () => window.clearInterval(id)
-  }, [])
-
-  const user = DEMO_USERS[role]
-  const allowed = ROLE_ACCESS[role]
-
-  const minutesLeft = useMemo(() => {
-    const out: Partial<Record<RoleId, number>> = {}
-    for (const [id, expires] of Object.entries(grants) as [RoleId, number][]) {
-      if (expires > now && !allowed.includes(id)) out[id] = Math.max(1, Math.ceil((expires - now) / 60_000))
-    }
-    return out
-  }, [grants, now, allowed])
-
-  const canOpen = (id: RoleId) => allowed.includes(id) || minutesLeft[id] !== undefined
-
-  // If a grant runs out while that tab is open, go back to the person's own tab.
-  const current: RoleId = canOpen(workspace) ? workspace : role
-  const ws = getWorkspace(current)
+  const ws = getWorkspace(workspace)
   const item = ws.nav.find((n) => n.id === navId)
   const activeNav = navId === ACCOUNT_ID || item ? navId : 'home'
 
   const openWorkspace = (id: RoleId) => {
+    if (!allowed.includes(id)) return
     setWorkspace(id)
     if (navId === ACCOUNT_ID || !getWorkspace(id).nav.some((n) => n.id === navId)) setNavId('home')
   }
 
-  const previewRole = (next: RoleId) => {
-    setRole(next)
-    setWorkspace(next)
-    setGrants({})
-    setNavId(ACCOUNT_ID)
-  }
-
   const pageProps: PageProps = {
     user,
-    workspace: current,
+    workspace,
     item,
-    canEditLeaderboard: LEADERBOARD_EDITORS.includes(current),
+    canEditLeaderboard: LEADERBOARD_EDITORS.includes(workspace),
     go: setNavId,
   }
 
   return (
     <Toaster>
       <LeaderboardContext.Provider value={{ entries: leaders, setEntries: setLeaders }}>
-        <div className="min-h-screen bg-canvas text-ink">
-          <TopBar
-            active={current}
-            allowed={allowed}
-            grantMinutesLeft={minutesLeft}
-            onOpen={openWorkspace}
-            onLocked={setLocked}
-          />
-          <div className="flex flex-col md:flex-row">
+        <div className="flex min-h-screen flex-col bg-canvas text-ink">
+          <TopBar active={workspace} allowed={allowed} onOpen={openWorkspace} />
+          <div className="flex flex-1 flex-col md:flex-row">
             <SidePanel workspace={ws} activeItem={activeNav} onSelect={setNavId} user={user} />
-            <main className="min-w-0 flex-1 px-5 pt-7 pb-28 md:px-8">
-              {activeNav === ACCOUNT_ID ? (
-                <AccountPage user={user} onPreviewRole={previewRole} />
-              ) : (
-                renderPage(pageProps, activeNav)
-              )}
+            <main className="min-w-0 flex-1 px-5 pt-8 pb-28 md:px-10">
+              <div className="mx-auto max-w-[1280px]">
+                {activeNav === ACCOUNT_ID ? <AccountPage user={user} /> : renderPage(pageProps, activeNav)}
+              </div>
             </main>
           </div>
         </div>
         <AskTalente />
-        <AccessCheckDialog
-          target={locked ? getWorkspace(locked).label : null}
-          onClose={() => setLocked(null)}
-          onDemoApprove={() => {
-            if (!locked) return
-            setGrants((g) => ({ ...g, [locked]: Date.now() + GRANT_MINUTES * 60_000 }))
-            setNow(Date.now())
-          }}
-        />
       </LeaderboardContext.Provider>
     </Toaster>
   )

@@ -95,7 +95,7 @@ export function RoleHome({ role }: { role: RoleId }) {
       return (
         <>
           <StatTiles stats={SUPER_STATS} />
-          <Card title="Users & permissions">
+          <Card title="Users">
             <RecordList columns={USER_COLUMNS} rows={USER_ROWS} />
           </Card>
           <Leaderboard />

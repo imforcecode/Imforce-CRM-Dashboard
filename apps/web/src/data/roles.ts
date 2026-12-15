@@ -27,11 +27,11 @@ import type { RoleId } from '@shared/roles'
 
 export {
   DEMO_USERS,
-  GRANT_MINUTES,
   LEADERBOARD_EDITORS,
   ROLE_ACCESS,
   ROLE_IDS,
   ROLE_LABELS,
+  signedInUser,
   type DemoUser,
   type RoleId,
 } from '@shared/roles'
@@ -126,7 +126,7 @@ export const WORKSPACES: Workspace[] = [
     nav: [
       { id: 'home', label: 'Home', icon: House },
       { id: 'teams', label: 'All teams', icon: UsersRound, count: '4', description: 'Every team: recruitment, sales, HR and management.' },
-      { id: 'users', label: 'Users & permissions', icon: ShieldCheck, count: '27', description: 'Add users, assign roles and choose what each role can see.' },
+      { id: 'users', label: 'Users', icon: ShieldCheck, count: '27', description: 'Everyone with access to Talent One. Roles are set by IT Admin.' },
       { id: 'agents', label: 'AI agents', icon: Bot, description: 'Seven assistants that work across Talent One.' },
       { id: 'rep', label: 'Reports', icon: ScrollText, description: 'Company-wide reports.' },
       { id: 'audit', label: 'Audit log', icon: ScrollText, description: 'Who did what, and when.' },

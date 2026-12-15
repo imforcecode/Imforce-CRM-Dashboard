@@ -41,9 +41,9 @@ export function AskTalente() {
     <>
       <Button
         onPress={() => setOpen(true)}
-        className="fixed right-6 bottom-6 z-40 h-12 rounded-full px-5 text-[15px] font-semibold shadow-lg"
+        className="fixed right-6 bottom-6 z-40 h-11 rounded-full bg-navy px-5 text-sm font-semibold shadow-[0_6px_20px_rgba(15,42,92,.28)] hover:bg-navy/90"
       >
-        <MessageCircle aria-hidden className="size-5!" /> Ask Talente
+        <MessageCircle aria-hidden className="size-[18px]!" /> Ask Talente
       </Button>
       <ModalOverlay isOpen={open} onOpenChange={setOpen} isDismissable className="fixed inset-0 z-50 bg-ink/20">
         <Modal className="fixed right-4 bottom-4 flex h-[min(560px,calc(100vh-2rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xl outline-none">

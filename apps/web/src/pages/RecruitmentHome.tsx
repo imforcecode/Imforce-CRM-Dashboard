@@ -13,7 +13,7 @@ export function RecruitmentHome({ user, canEditLeaderboard, go }: PageProps) {
     <>
       <PageHeader
         title={`Good morning, ${first}`}
-        subtitle="Tuesday, 14 December · 2 interviews and 2 calls today"
+        subtitle="Monday, 14 December · 2 interviews and 2 calls today"
         actions={
           <>
             <Button variant="outline" className="h-10 bg-white px-4" onPress={() => go('bulk')}>
@@ -26,7 +26,7 @@ export function RecruitmentHome({ user, canEditLeaderboard, go }: PageProps) {
         }
       />
       <StatTiles stats={RECRUITER_STATS} />
-      <div className="mb-5 grid gap-5 xl:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="mb-5 grid items-start gap-5 xl:grid-cols-[1.2fr_1fr_1fr]">
         <Card>
           <CardHeader
             title="Today · calendar & calls"
