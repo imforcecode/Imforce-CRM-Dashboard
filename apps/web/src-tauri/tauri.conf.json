@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Talente One",
+  "productName": "Talent One",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "za.co.imforce.talentone",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:3000",
@@ -13,10 +13,12 @@
     "windows": [
       {
         "title": "Talent One",
-        "width": 800,
-        "height": 600,
+        "width": 1440,
+        "height": 900,
         "resizable": true,
-        "fullscreen": false
+        "fullscreen": false,
+        "minWidth": 1024,
+        "minHeight": 700
       }
     ],
     "security": {

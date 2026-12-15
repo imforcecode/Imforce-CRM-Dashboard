@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# Talent One (web + desktop)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Talent One is Imforce's internal recruitment CRM. This folder holds the React app,
+which runs in the browser and inside the Tauri desktop shell (`src-tauri/`).
 
-Currently, two official plugins are available:
+**Status: UI shell only.** Everything on screen is sample data from
+`src/data/mock.ts`. There is no backend, sign-in or network call yet.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build      # type check (strict) + production build
+npx tauri dev      # desktop app (needs Rust)
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things are
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Path | What |
+| --- | --- |
+| `src/data/roles.ts` | Top tabs, each role's side panel, and which tabs each role may open |
+| `src/data/mock.ts` | Sample records for every screen |
+| `src/components/layout/` | Top bar (role tabs) and side panel (Account at the bottom) |
+| `src/components/RecordTable.tsx` | Table card with Add, View, Edit and Delete ("Are you sure?" + Undo) |
+| `src/components/Leaderboard.tsx` | Names only. Read-only for Recruitment and Sales, full CRUD for Manager and Super-manager |
+| `src/components/AccessCheckDialog.tsx` | Shown when a greyed-out tab is clicked. Requests a per-person, time-limited grant from IT Admin (no shared password) |
+| `src/components/AskTalente.tsx` | The "Ask Talente" chatbot button, on every screen |
+| `src/pages/` | Screens. Anything not designed yet shows a "designed next" card |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Security notes
 
-```
+- Role locks in this UI are cosmetic. The real rules belong in Supabase RLS,
+  including expiry of `access_grants`.
+- No secrets in the repo or the bundle. Supabase URL and anon key will come from
+  `VITE_*` env vars that are not committed.
+- Fonts are bundled (`@fontsource`), so the Tauri CSP can stay `'self'` only.
+- The "Preview as another role" switch on the Account page and the
+  "Demo: approve now" button in the access dialog are for demos and must be
+  removed when sign-in is connected.
