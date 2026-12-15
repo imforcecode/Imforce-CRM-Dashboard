@@ -1,4 +1,4 @@
-import { Download, Plus, UserPlus } from 'lucide-react'
+import { Download, Plus, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader } from '@/components/ui/card'
 import { StatusBadge } from '@/components/ui/badge'
@@ -37,7 +37,7 @@ export function SalesHome({ user, canEditLeaderboard, go }: PageProps) {
         }
       />
       <StatTiles stats={SALES_STATS} />
-      <div className="grid gap-5 xl:grid-cols-[2fr_1fr]">
+      <div className="grid items-start gap-5 xl:grid-cols-[2fr_1fr]">
         <RecordTable title="Open leads" noun="lead" columns={LEAD_COLUMNS} initialRows={LEAD_ROWS} />
         <Leaderboard canEdit={canEditLeaderboard} />
       </div>
@@ -111,19 +111,20 @@ export function SuperManagerHome({ user, canEditLeaderboard, go }: PageProps) {
         title={`Good morning, ${firstName(user.name)}`}
         subtitle="Company overview · every team"
         actions={
-          <Button className="h-10 px-4" onPress={() => go('users')}>
-            <UserPlus aria-hidden /> Invite user
+          <Button variant="outline" className="h-10 bg-white px-4" onPress={() => go('users')}>
+            <Users aria-hidden /> View users
           </Button>
         }
       />
       <StatTiles stats={SUPER_STATS} />
-      <div className="grid gap-5 xl:grid-cols-[2fr_1fr]">
+      <div className="grid items-start gap-5 xl:grid-cols-[2fr_1fr]">
         <RecordTable
-          title="Users & permissions"
-          subtitle="New users get an invite link, never a temporary password."
+          title="Users"
+          subtitle="Roles are set by IT Admin on the server."
           noun="user"
           columns={USER_COLUMNS}
           initialRows={USER_ROWS}
+          readOnly
         />
         <Leaderboard canEdit={canEditLeaderboard} />
       </div>

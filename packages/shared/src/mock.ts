@@ -169,7 +169,7 @@ export const APPROVALS = [
 export const SUPER_STATS: Stat[] = [
   { label: 'Active users', value: '27' },
   { label: 'Teams', value: '4' },
-  { label: 'Access grants today', value: '3' },
+  { label: 'Sign-ins today', value: '3' },
   { label: 'Exports today', value: '5' },
 ]
 

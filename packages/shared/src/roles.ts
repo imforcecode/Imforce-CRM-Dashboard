@@ -15,7 +15,7 @@ export const ROLE_LABELS: Record<RoleId, string> = {
 export const ROLE_IDS = Object.keys(ROLE_LABELS) as RoleId[]
 
 /**
- * Which top tabs each role may open without an access grant.
+ * Which top tabs each role may open. Tabs outside this list are not shown.
  * UI only: the real rule will be enforced by Supabase RLS on the server.
  */
 export const ROLE_ACCESS: Record<RoleId, RoleId[]> = {
@@ -36,7 +36,10 @@ export interface DemoUser {
   role: RoleId
 }
 
-/** Mock signed-in users, one per role, for previewing the UI. */
+/**
+ * Mock signed-in users, one per role. Roles are assigned on the backend
+ * (including IT Admin); the apps never let a person pick or switch a role.
+ */
 export const DEMO_USERS: Record<RoleId, DemoUser> = {
   recruitment: { name: 'Nomsa Dlamini', initials: 'ND', title: 'Recruiter', role: 'recruitment' },
   sales: { name: 'Thabo Nkosi', initials: 'TN', title: 'Sales consultant', role: 'sales' },
@@ -45,5 +48,15 @@ export const DEMO_USERS: Record<RoleId, DemoUser> = {
   'super-manager': { name: 'Sizwe Mahlangu', initials: 'SM', title: 'Super-manager', role: 'super-manager' },
 }
 
-/** How long a temporary access grant lasts, in minutes. */
-export const GRANT_MINUTES = 60
+/** True when `value` names a role. */
+export const isRoleId = (value: unknown): value is RoleId =>
+  typeof value === 'string' && value in ROLE_LABELS
+
+/**
+ * The mock signed-in user until Supabase Auth is wired up. A developer can
+ * preview another role by setting it at build time (VITE_DEMO_ROLE on web,
+ * EXPO_PUBLIC_DEMO_ROLE on mobile); there is no way to change it in the app.
+ */
+export function signedInUser(role: string | undefined): DemoUser {
+  return DEMO_USERS[isRoleId(role) ? role : 'recruitment']
+}
