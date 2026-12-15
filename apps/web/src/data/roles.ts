@@ -23,7 +23,18 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-export type RoleId = 'recruitment' | 'sales' | 'hr' | 'manager' | 'super-manager'
+import type { RoleId } from '@shared/roles'
+
+export {
+  DEMO_USERS,
+  GRANT_MINUTES,
+  LEADERBOARD_EDITORS,
+  ROLE_ACCESS,
+  ROLE_IDS,
+  ROLE_LABELS,
+  type DemoUser,
+  type RoleId,
+} from '@shared/roles'
 
 export interface NavItem {
   id: string
@@ -130,40 +141,6 @@ export function getWorkspace(id: RoleId): Workspace {
   if (!ws) throw new Error(`Unknown workspace: ${id}`)
   return ws
 }
-
-/**
- * Which top tabs each role may open without an access grant.
- * UI only: the real rule will be enforced by Supabase RLS on the server.
- */
-export const ROLE_ACCESS: Record<RoleId, RoleId[]> = {
-  recruitment: ['recruitment'],
-  sales: ['sales'],
-  hr: ['hr'],
-  manager: ['recruitment', 'sales', 'manager'],
-  'super-manager': ['recruitment', 'sales', 'hr', 'manager', 'super-manager'],
-}
-
-/** Roles that may add, edit and remove leaderboard entries. */
-export const LEADERBOARD_EDITORS: RoleId[] = ['manager', 'super-manager']
-
-export interface DemoUser {
-  name: string
-  initials: string
-  title: string
-  role: RoleId
-}
-
-/** Mock signed-in users, one per role, for previewing the UI. */
-export const DEMO_USERS: Record<RoleId, DemoUser> = {
-  recruitment: { name: 'Nomsa Dlamini', initials: 'ND', title: 'Recruiter', role: 'recruitment' },
-  sales: { name: 'Thabo Nkosi', initials: 'TN', title: 'Sales consultant', role: 'sales' },
-  hr: { name: 'Lindiwe Mokoena', initials: 'LM', title: 'HR officer', role: 'hr' },
-  manager: { name: 'Ruth Naidoo', initials: 'RN', title: 'Manager', role: 'manager' },
-  'super-manager': { name: 'Sizwe Mahlangu', initials: 'SM', title: 'Super-manager', role: 'super-manager' },
-}
-
-/** How long a temporary access grant lasts, in minutes. */
-export const GRANT_MINUTES = 60
 
 /** Side-panel id for the Account page, kept apart from each role's menu. */
 export const ACCOUNT_ID = 'account'

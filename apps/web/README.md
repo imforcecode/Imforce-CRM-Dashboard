@@ -13,15 +13,24 @@ npm ci
 npm run dev        # http://localhost:3000
 npm run lint
 npm run build      # type check (strict) + production build
-npx tauri dev      # desktop app (needs Rust)
+npm run desktop    # desktop app in a window, hot reloads as you edit (needs Rust)
+npm run desktop:build  # installer for this OS in src-tauri/target/release/bundle
 ```
+
+Desktop prerequisites (once per machine): Rust via https://rustup.rs, plus
+WebView2 on Windows (already on Windows 10/11), Xcode Command Line Tools on
+macOS, or `libwebkit2gtk-4.1-dev` and friends on Linux. See
+https://v2.tauri.app/start/prerequisites/.
+
+The phone app lives in `../mobile` (React Native, Expo). Sample data and roles
+are shared with it through `../../packages/shared` (imported as `@shared/*`).
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
 | `src/data/roles.ts` | Top tabs, each role's side panel, and which tabs each role may open |
-| `src/data/mock.ts` | Sample records for every screen |
+| `src/data/mock.ts` | Re-exports the sample records from `packages/shared/src/mock.ts` |
 | `src/components/layout/` | Top bar (role tabs) and side panel (Account at the bottom) |
 | `src/components/RecordTable.tsx` | Table card with Add, View, Edit and Delete ("Are you sure?" + Undo) |
 | `src/components/Leaderboard.tsx` | Names only. Read-only for Recruitment and Sales, full CRUD for Manager and Super-manager |

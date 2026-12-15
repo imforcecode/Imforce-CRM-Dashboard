@@ -1,8 +1,8 @@
 [package]
-name = "app"
+name = "talent-one"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+description = "Talent One desktop app (Tauri shell around apps/web)"
+authors = ["Imforce"]
 license = ""
 repository = ""
 edition = "2024"

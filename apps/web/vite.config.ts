@@ -13,12 +13,18 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
+      // Plain-TS data shared with the mobile app (packages/shared).
+      '@shared': path.resolve(import.meta.dirname, '../../packages/shared/src'),
     },
   },
   // Tauri's devUrl points at port 3000, so pin the dev server there.
   server: {
     port: 3000,
     strictPort: true,
+    // Let the dev server read packages/shared, which sits outside apps/web.
+    fs: {
+      allow: [path.resolve(import.meta.dirname, '../..')],
+    },
   },
   clearScreen: false,
 })
